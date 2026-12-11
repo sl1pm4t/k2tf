@@ -102,6 +102,11 @@ func NormalizeTerraformName(s string, toSingular bool, path string) string {
 		if strings.Contains(path, "kubernetes_service.spec") {
 			return "external_ips"
 		}
+
+	case "clusterIPs":
+		if path == "kubernetes_service.spec" {
+			return "cluster_ips"
+		}
 	}
 
 	if toSingular {
